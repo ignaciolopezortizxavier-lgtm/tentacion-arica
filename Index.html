@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandwichs Tentación Arica — Food Truck Playa Chinchorro</title>
+    <meta name="description" content="El verdadero sabor ahora en tus manos. Sándwiches, hamburguesas artesanales, chorrillanas, completos, ases y fajitas en Sector Playa Chinchorro, Arica.">
+
+    <!-- Google Fonts: Oswald (Títulos urbanos) + Plus Jakarta Sans (Lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0B0B0D',
+                        charcoal: '#151519',
+                        'charcoal-light': '#1E1E24',
+                        stroke: '#26262E',
+                        gold: '#F5A623',
+                        'gold-bright': '#FFB800',
+                        flame: '#EF4444',
+                        muted: '#A1A1AA',
+                        whatsapp: '#25D366',
+                        'whatsapp-dark': '#1EBE5D'
+                    },
+                    fontFamily: {
+                        display: ['"Oswald"', 'Impact', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ocultar scrollbar en los filtros horizontales de móvil */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Textura sutil de puntos urbanos para el Hero */
+        .street-pattern {
+            background-image: radial-gradient(rgba(245, 166, 35, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-gold/30 selection:text-gold pb-24 md:pb-0">
+
+    <!-- ===================================================================== -->
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (STICKY)                                 -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-stroke">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+            
+            <!-- Emblema SVG Circular + Nombre -->
+            <a href="#" class="flex items-center gap-2.5 group min-w-0">
+                <div class="w-10 h-10 rounded-full bg-charcoal border-2 border-gold flex items-center justify-center shadow-md shadow-gold/15 shrink-0 group-hover:scale-105 transition-transform">
+                    <!-- Logo SVG personalizado: Hamburguesa/Sándwich dorado -->
+                    <svg class="w-6 h-6 text-gold-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 11h16a1 1 0 0 0 0-2c0-3.3-3.6-5-8-5S4 5.7 4 9a1 1 0 0 0 0 2z" fill="currentColor" fill-opacity="0.18"/>
+                        <path d="M3 14c1.5 1 3 0 4.5 0s3 1 4.5 0 3 1 4.5 0 3 1 4.5 0"/>
+                        <path d="M5 17h14a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1z"/>
+                    </svg>
+                </div>
+                <div class="leading-tight truncate">
+                    <span class="font-display text-lg sm:text-xl font-bold uppercase tracking-wide text-white block truncate">
+                        Sandwichs <span class="text-gold-bright">Tentación</span>
+                    </span>
+                    <span class="text-[11px] font-medium text-muted hidden sm:block">Playa Chinchorro · Arica</span>
+                </div>
+            </a>
+
+            <!-- Acciones derechas -->
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Insignia rápida de ubicación (Desktop) -->
+                <a href="#ubicacion" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-charcoal border border-stroke text-xs font-semibold text-muted hover:text-gold transition-colors">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    Playa Chinchorro · Arica
+                </a>
+
+                <!-- Instagram -->
+                <a id="headerInstagramLink" href="https://www.instagram.com/sandwichstentacionarica" target="_blank" rel="noopener noreferrer" aria-label="Instagram Sandwichs Tentación Arica" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-charcoal hover:bg-charcoal-light border border-stroke text-xs font-semibold text-white transition-colors">
+                    <svg class="w-4 h-4 text-gold" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                    <span class="hidden sm:inline">@sandwichstentacionarica</span>
+                </a>
+
+                <!-- Botón discreto Demo Sheets (controlado por CONFIG.MODO_DEMO) -->
+                <button id="demoSheetsBtn" onclick="openDemoModal('simulator')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold/15 hover:bg-gold hover:text-obsidian text-gold border border-gold/30 text-xs font-bold transition-all cursor-pointer">
+                    <span>⚙️</span>
+                    <span>Demo Sheets</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- HERO DE ALTO IMPACTO (ESTÉTICA URBANA FOOD TRUCK)                     -->
+    <!-- ===================================================================== -->
+    <section class="relative overflow-hidden border-b border-stroke street-pattern">
+        <!-- Resplandor ambiental dorado/fuego -->
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[300px] bg-gold/15 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                
+                <!-- Columna de Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Badge superior -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-flame/15 border border-flame/35 text-flame text-xs font-bold uppercase tracking-wider">
+                        <span>🔥</span>
+                        <span>Food Truck · Sector Playa Chinchorro, Arica</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-[64px] font-bold uppercase tracking-tight leading-[1.03] text-white">
+                        El verdadero sabor <span class="text-gold-bright">ahora en tus manos</span>
+                    </h1>
+
+                    <p class="text-muted text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Sándwiches contundentes, hamburguesas artesanales, chorrillanas para compartir y completos hechos al momento en <strong class="text-white">Av. Luis Beretta Porcel 1756, Sector Playa Chinchorro</strong>.
+                    </p>
+
+                    <!-- CTAs principales -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#carta" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gold hover:bg-gold-bright text-obsidian font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg shadow-gold/20 transition-all text-center">
+                            🍔 Ver la Carta
+                        </a>
+                        <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-charcoal hover:bg-charcoal-light text-white border border-stroke font-bold text-sm sm:text-base transition-all inline-flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 text-whatsapp" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/>
+                            </svg>
+                            Pedir por WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Pills rápidas de especialidades -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-stroke text-xs font-semibold text-white/90">🥪 Sándwiches</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-stroke text-xs font-semibold text-white/90">🍔 Hamburguesas Artesanales</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-stroke text-xs font-semibold text-white/90">🍟 Chorrillanas</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-stroke text-xs font-semibold text-white/90">🌭 Completos & Ases</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-charcoal border border-stroke text-xs font-semibold text-white/90">🌯 Fajitas</span>
+                    </div>
+                </div>
+
+                <!-- Columna Visual (Tarjeta apetitosa) -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border border-gold/30 bg-charcoal shadow-2xl shadow-black/60 aspect-[4/3] sm:aspect-[16/11] lg:aspect-[4/4]">
+                        <img 
+                            src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Hamburguesa artesanal y sándwiches de Sandwichs Tentación Arica" 
+                            class="w-full h-full object-cover"
+                            onerror="this.style.display='none'; document.getElementById('heroImgFallback').classList.remove('hidden');"
+                        >
+                        <!-- Fallback oscuro elegante -->
+                        <div id="heroImgFallback" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-charcoal to-obsidian p-8 text-center">
+                            <span class="text-5xl mb-3">🍔🔥</span>
+                            <p class="font-display text-2xl uppercase font-bold text-gold-bright">Sandwichs Tentación</p>
+                            <p class="text-xs text-muted mt-1">Playa Chinchorro · Arica</p>
+                        </div>
+
+                        <!-- Degradado inferior para legibilidad -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+
+                        <!-- Tarjeta flotante de pedido rápido -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-obsidian/90 backdrop-blur-md border border-gold/25 rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-gold-bright">Retiro en Carro o Delivery</p>
+                                <p class="text-xs text-muted mt-0.5">Arma tu pedido aquí y envíalo en 1 clic</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-whatsapp/20 text-whatsapp text-xs font-bold shrink-0">WhatsApp</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN DE CARTA / MENÚ DE ALTA VARIEDAD                              -->
+    <!-- ===================================================================== -->
+    <section id="carta" class="py-10 sm:py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            
+            <!-- Encabezado de la Carta -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold">Carta Digital</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-0.5">
+                        Elige tu Tentación
+                    </h2>
+                </div>
+                <div id="sourceStatusWrap" class="flex items-center gap-2">
+                    <span id="sourceBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal border border-stroke text-muted">
+                        <span class="w-2 h-2 rounded-full bg-gold"></span>
+                        Carta precargada
+                    </span>
+                </div>
+            </div>
+
+            <!-- Barra Sticky de Búsqueda + Filtros de Categorías -->
+            <div class="sticky top-16 z-30 bg-obsidian/95 backdrop-blur-md py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 border-b border-stroke/80 mb-6 space-y-3">
+                <!-- Buscador instantáneo -->
+                <div class="relative">
+                    <svg class="w-5 h-5 text-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar churrasco, italiano, chorrillana, fajita..." 
+                        class="w-full pl-11 pr-10 py-3 rounded-2xl bg-charcoal border border-stroke text-sm text-white placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-all"
+                    >
+                    <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-charcoal-light text-muted hover:text-white flex items-center justify-center text-xs cursor-pointer">✕</button>
+                </div>
+
+                <!-- Chips horizontales con contador en vivo -->
+                <div id="categoryChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                    <!-- Generado dinámicamente por JS -->
+                </div>
+            </div>
+
+            <!-- Loader de carga CSV -->
+            <div id="menuLoader" class="hidden py-16 text-center">
+                <div class="inline-block w-9 h-9 border-4 border-gold/25 border-t-gold rounded-full animate-spin mb-3"></div>
+                <p class="text-sm text-muted font-medium">Sincronizando carta desde Google Sheets...</p>
+            </div>
+
+            <!-- Grilla de Productos -->
+            <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Generado dinámicamente por JS -->
+            </div>
+
+            <!-- Estado vacío -->
+            <div id="emptyState" class="hidden py-14 text-center bg-charcoal rounded-3xl border border-stroke">
+                <p class="text-4xl mb-2">🍔</p>
+                <p class="font-display text-xl uppercase font-bold text-white">No encontramos ese plato</p>
+                <p class="text-sm text-muted mt-1">Prueba buscando otro ingrediente o selecciona "Todos".</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-gold text-obsidian font-bold text-xs uppercase cursor-pointer">Ver toda la carta</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN UBICACIÓN, HORARIOS Y REDES (PLAYA CHINCHORRO)                -->
+    <!-- ===================================================================== -->
+    <section id="ubicacion" class="py-12 sm:py-16 bg-charcoal/50 border-t border-stroke">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="mb-8 text-center sm:text-left">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold">Ven al Carro</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-wide text-white mt-0.5">
+                    Encuéntranos en Playa Chinchorro
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Tarjeta de Dirección, Horarios y Contacto -->
+                <div class="lg:col-span-5 bg-charcoal rounded-3xl border border-stroke p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <!-- Dirección -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-gold/15 text-gold flex items-center justify-center shrink-0 text-lg">📍</div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-gold">Dirección</p>
+                                <p id="displayAddress" class="text-sm sm:text-base font-bold text-white mt-0.5">Av. Luis Beretta Porcel 1756, Arica</p>
+                                <p class="text-xs text-muted mt-0.5">Sector Playa Chinchorro, Arica, Chile</p>
+                            </div>
+                        </div>
+
+                        <!-- Horarios -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-gold/15 text-gold flex items-center justify-center shrink-0 text-lg">🕒</div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-gold">Horarios de Atención</p>
+                                <div id="displaySchedule" class="text-sm text-white/90 mt-1 space-y-1">
+                                    <!-- Se llena desde CONFIG -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contacto directo -->
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-2xl bg-whatsapp/15 text-whatsapp flex items-center justify-center shrink-0 text-lg">💬</div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-whatsapp">Pedidos WhatsApp</p>
+                                <p id="displayPhone" class="text-sm sm:text-base font-bold text-white mt-0.5">+56 9 5817 3939</p>
+                                <p class="text-xs text-muted mt-0.5">Retiro en el carro y delivery</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-stroke">
+                        <a id="locationWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm text-center transition-colors">
+                            WhatsApp Directo
+                        </a>
+                        <a id="locationInstagramBtn" href="https://www.instagram.com/sandwichstentacionarica" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-2xl bg-charcoal-light hover:bg-stroke text-white border border-stroke font-bold text-sm text-center transition-colors">
+                            Instagram
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Interactivo de Google Maps -->
+                <div class="lg:col-span-7 bg-charcoal rounded-3xl border border-stroke overflow-hidden relative min-h-[320px] sm:min-h-[380px]">
+                    <iframe 
+                        title="Mapa de Sandwichs Tentación Arica - Av. Luis Beretta Porcel 1756"
+                        src="https://maps.google.com/maps?q=Av.%20Luis%20Beretta%20Porcel%201756,%20Arica,%20Chile&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        class="w-full h-full min-h-[320px] sm:min-h-[380px] border-0"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a 
+                        href="https://www.google.com/maps/search/?api=1&query=Av.+Luis+Beretta+Porcel+1756,+Arica,+Chile" 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        class="absolute bottom-4 right-4 px-4 py-2.5 rounded-xl bg-obsidian/95 hover:bg-gold hover:text-obsidian text-white text-xs font-bold shadow-lg border border-gold/40 transition-all">
+                        Cómo llegar en Google Maps ↗
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
+    <footer class="py-8 bg-obsidian border-t border-stroke">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="font-display text-lg uppercase font-bold text-white">
+                    Sandwichs <span class="text-gold">Tentación</span> Arica
+                </p>
+                <p class="text-xs text-muted mt-0.5">Av. Luis Beretta Porcel 1756 · Sector Playa Chinchorro, Arica.</p>
+            </div>
+            <p class="text-xs text-muted">
+                © 2026 Sandwichs Tentación Arica · Carta digital conectada a Google Sheets.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- BARRA FLOTANTE DEL CARRITO (CUANDO HAY PRODUCTOS)                     -->
+    <!-- ===================================================================== -->
+    <div id="cartBar" class="fixed bottom-4 left-4 right-4 z-40 max-w-lg mx-auto hidden">
+        <button onclick="openCartDrawer()" class="w-full bg-gold hover:bg-gold-bright text-obsidian rounded-2xl p-4 shadow-2xl shadow-gold/25 flex items-center justify-between gap-4 cursor-pointer transition-transform active:scale-[0.99]">
+            <div class="flex items-center gap-3">
+                <span id="cartCountBadge" class="w-9 h-9 rounded-xl bg-obsidian text-gold-bright font-extrabold text-sm flex items-center justify-center">0</span>
+                <div class="text-left">
+                    <p class="text-sm font-extrabold uppercase tracking-wide leading-tight">Ver mi pedido</p>
+                    <p class="text-xs font-semibold text-obsidian/75">Enviar por WhatsApp</p>
+                </div>
+            </div>
+            <span id="cartBarTotal" class="font-display text-xl font-bold">$0</span>
+        </button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- DRAWER / MODAL DEL CARRITO Y PEDIDO POR WHATSAPP                      -->
+    <!-- ===================================================================== -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-charcoal w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-stroke shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <div class="p-5 bg-obsidian border-b border-stroke flex items-center justify-between">
+                <div>
+                    <h3 class="font-display text-2xl uppercase font-bold text-white">Tu Pedido</h3>
+                    <p class="text-xs text-muted">Revisa tus productos antes de enviar por WhatsApp</p>
+                </div>
+                <button onclick="closeCartDrawer()" class="w-9 h-9 rounded-full bg-charcoal hover:bg-stroke text-white flex items-center justify-center font-bold cursor-pointer">✕</button>
+            </div>
+
+            <!-- Contenido scrolleable -->
+            <div class="p-5 overflow-y-auto flex-1 space-y-5">
+                <!-- Lista de ítems -->
+                <div id="cartItemsList" class="space-y-3">
+                    <!-- Generado por JS -->
+                </div>
+
+                <!-- Tipo de entrega -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-gold">¿Cómo quieres recibir tu pedido?</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="btnRetiro" onclick="setDeliveryType('Retiro en el Carro (Playa Chinchorro)')" class="p-3 rounded-2xl border-2 border-gold bg-gold/15 text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all">
+                            🚗 Retiro en Carro
+                        </button>
+                        <button type="button" id="btnDelivery" onclick="setDeliveryType('Delivery')" class="p-3 rounded-2xl border border-stroke bg-obsidian text-muted hover:text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all">
+                            🛵 Delivery
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Datos del cliente -->
+                <div class="space-y-3">
+                    <div>
+                        <label for="orderName" class="block text-xs font-semibold text-muted mb-1">Tu Nombre</label>
+                        <input type="text" id="orderName" placeholder="Ej. Matías" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-stroke text-sm text-white placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/50">
+                    </div>
+
+                    <div id="deliveryAddressWrap" class="hidden">
+                        <label for="orderAddress" class="block text-xs font-semibold text-muted mb-1">Dirección / Referencia (Delivery)</label>
+                        <input type="text" id="orderAddress" placeholder="Ej. Calle Santa María 1234, depto 201" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-stroke text-sm text-white placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/50">
+                    </div>
+
+                    <div>
+                        <label for="orderNotes" class="block text-xs font-semibold text-muted mb-1">Notas del pedido (opcional)</label>
+                        <textarea id="orderNotes" rows="2" placeholder="Ej. Sin mayo, con ají aparte, sin tomate..." class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-stroke text-sm text-white placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/50 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pie con Total y Botón WhatsApp -->
+            <div class="p-5 bg-obsidian border-t border-stroke space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold text-muted">Total estimado</span>
+                    <span id="cartModalTotal" class="font-display text-2xl font-bold text-gold-bright">$0</span>
+                </div>
+                <button onclick="sendWhatsAppOrder()" class="w-full py-4 px-5 rounded-2xl bg-whatsapp hover:bg-whatsapp-dark text-white font-extrabold text-sm sm:text-base uppercase tracking-wide shadow-lg transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/>
+                    </svg>
+                    Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DEMO SHEETS (3 PESTAÑAS PARA PRESENTAR Y VENDER AL DUEÑO)       -->
+    <!-- ===================================================================== -->
+    <div id="demoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+        <div class="bg-charcoal w-full max-w-4xl rounded-3xl border border-stroke shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            
+            <!-- Header -->
+            <div class="p-5 bg-obsidian border-b border-stroke flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-display text-xl sm:text-2xl uppercase font-bold text-gold-bright">Panel Google Sheets · Modo Demo</h3>
+                    <p class="text-xs text-muted mt-0.5">Cambia <code class="text-white">CONFIG.MODO_DEMO = false</code> en el código para ocultar este panel antes de entregar la web.</p>
+                </div>
+                <button onclick="closeDemoModal()" class="w-9 h-9 rounded-full bg-charcoal hover:bg-stroke text-white flex items-center justify-center font-bold cursor-pointer shrink-0">✕</button>
+            </div>
+
+            <!-- Pestañas -->
+            <div class="flex overflow-x-auto no-scrollbar border-b border-stroke bg-obsidian px-5 gap-5">
+                <button id="tabBtnSimulator" onclick="switchDemoTab('simulator')" class="py-3 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 border-gold text-gold cursor-pointer">
+                    ⚡ 1. Simulador en Vivo
+                </button>
+                <button id="tabBtnConnect" onclick="switchDemoTab('connect')" class="py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-muted hover:text-white cursor-pointer">
+                    🔗 2. Conectar Google Sheets
+                </button>
+                <button id="tabBtnTemplate" onclick="switchDemoTab('template')" class="py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-muted hover:text-white cursor-pointer">
+                    📥 3. Descargar Plantilla Excel/CSV
+                </button>
+            </div>
+
+            <!-- Contenido -->
+            <div class="p-5 overflow-y-auto flex-1">
+                
+                <!-- PESTAÑA 1: SIMULADOR EN VIVO -->
+                <div id="tabPanelSimulator" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gold/10 border border-gold/25 rounded-2xl p-3.5">
+                        <p class="text-xs sm:text-sm text-white/90">
+                            <strong class="text-gold">Demostración para el dueño:</strong> Edita cualquier precio, marca un plato como <em>Agotado</em> o agrega uno nuevo y mira cómo cambia la carta al instante.
+                        </p>
+                        <button onclick="addSimulatedDish()" class="shrink-0 px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-bright text-obsidian text-xs font-extrabold uppercase cursor-pointer">
+                            + Agregar plato
+                        </button>
+                    </div>
+
+                    <div class="overflow-x-auto bg-obsidian rounded-2xl border border-stroke">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-charcoal-light text-gold border-b border-stroke">
+                                    <th class="p-3 font-bold">Producto</th>
+                                    <th class="p-3 font-bold">Categoría</th>
+                                    <th class="p-3 font-bold w-28">Precio ($)</th>
+                                    <th class="p-3 font-bold w-28">Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody id="simulatorTableBody" class="divide-y divide-stroke">
+                                <!-- Generado por JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 2: CONECTAR GOOGLE SHEETS -->
+                <div id="tabPanelConnect" class="hidden space-y-5">
+                    <div class="bg-obsidian p-4 sm:p-5 rounded-2xl border border-stroke space-y-3">
+                        <label for="sheetUrlInput" class="block text-sm font-bold text-white">Enlace CSV publicado de Google Sheets</label>
+                        <input 
+                            type="url" 
+                            id="sheetUrlInput" 
+                            placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv" 
+                            class="w-full px-4 py-3 rounded-xl bg-charcoal border border-stroke text-sm text-white placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-gold/50"
+                        >
+                        <div id="sheetStatusMsg" class="hidden text-xs font-semibold p-3 rounded-xl"></div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button onclick="loadSheetFromInput()" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-gold-bright text-obsidian text-sm font-extrabold cursor-pointer">
+                                Cargar Carta en Vivo
+                            </button>
+                            <button onclick="resetToDefaultMenu()" class="px-4 py-2.5 rounded-xl bg-charcoal hover:bg-stroke text-white text-sm font-semibold border border-stroke cursor-pointer">
+                                Volver a carta precargada
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian/60 p-4 sm:p-5 rounded-2xl border border-stroke space-y-2.5">
+                        <h4 class="text-sm font-bold text-gold">Cómo conectar tu Google Sheet en 3 pasos:</h4>
+                        <ol class="text-xs sm:text-sm text-muted space-y-2 list-decimal list-inside">
+                            <li>Descarga la plantilla en la pestaña 3 y súbela a <strong class="text-white">Google Sheets</strong> (Archivo → Importar).</li>
+                            <li>En Google Sheets ve a <strong class="text-white">Archivo → Compartir → Publicar en la web</strong>.</li>
+                            <li>Selecciona tu hoja, elige el formato <strong class="text-white">Valores separados por comas (.csv)</strong>, pulsa <strong class="text-white">Publicar</strong> y pega el enlace arriba (o en <code class="text-gold">CONFIG.GOOGLE_SHEET_CSV_URL</code>).</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: DESCARGAR PLANTILLA EXCEL / CSV -->
+                <div id="tabPanelTemplate" class="hidden space-y-5">
+                    <div class="bg-obsidian p-5 sm:p-6 rounded-2xl border border-gold/30 text-center space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-gold/15 text-gold flex items-center justify-center text-3xl mx-auto">📊</div>
+                        <div>
+                            <h4 class="font-display text-2xl uppercase font-bold text-white">Plantilla Lista para Toda la Carta</h4>
+                            <p class="text-sm text-muted max-w-xl mx-auto mt-1">
+                                Descarga el archivo <code class="text-gold">menu-sandwichs-tentacion.csv</code> con los platos de ejemplo y las columnas exactas. Ábrelo en Excel o súbelo a Google Sheets para agregar todas las variedades del carro en minutos.
+                            </p>
+                        </div>
+                        <button onclick="downloadCSVTemplate()" class="px-7 py-3.5 rounded-2xl bg-gold hover:bg-gold-bright text-obsidian font-extrabold text-sm uppercase tracking-wide shadow-lg shadow-gold/20 transition-all cursor-pointer">
+                            📥 Descargar menu-sandwichs-tentacion.csv
+                        </button>
+                        <p class="text-[11px] text-muted">
+                            Columnas incluidas: <code class="text-white">Producto, Categoria, Descripcion, Precio, Disponible, Destacado, Imagen_URL</code>
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICACIÓN TOAST (SIN ALERT)                                        -->
+    <!-- ===================================================================== -->
+    <div id="toast" class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-charcoal text-white px-4 py-3 rounded-2xl shadow-xl border border-gold/40 text-sm font-semibold flex items-center gap-2">
+            <span id="toastIcon">🔥</span>
+            <span id="toastMessage">Actualizado</span>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT Y CONFIGURACIÓN PRINCIPAL                           -->
+    <!-- ===================================================================== -->
+    <script>
+        /* ===================================================================
+           CONFIGURACIÓN PRINCIPAL (EDITA SOLO ESTA ZONA PARA PRODUCCIÓN)
+           =================================================================== */
+        const CONFIG = {
+            NOMBRE_LOCAL: "Sandwichs Tentación Arica",
+            WHATSAPP_NUMERO: "56958173939", // Código de país + número sin '+' ni espacios
+            TELEFONO_VISIBLE: "+56 9 5817 3939",
+            INSTAGRAM_URL: "https://www.instagram.com/sandwichstentacionarica",
+            DIRECCION: "Av. Luis Beretta Porcel 1756, Arica",
+            HORARIOS: [
+                "Lunes a Jueves: 18:30 – 00:30",
+                "Viernes y Sábados: 18:30 – 02:00",
+                "Domingos: 18:30 – 00:00"
+            ],
+            // Pega aquí el enlace CSV publicado de Google Sheets. Si está vacío "", usa la carta precargada.
+            GOOGLE_SHEET_CSV_URL: "",
+            // Cambia a `false` antes de entregar la web al cliente para ocultar el botón "⚙️ Demo Sheets".
+            MODO_DEMO: true
+        };
+
+        /* ===================================================================
+           CARTA PRECARGADA REALISTA (16 PLATOS EN 6 CATEGORÍAS)
+           =================================================================== */
+        const DEFAULT_MENU = [
+            // SÁNDWICHES
+            {
+                id: 1,
+                Producto: "Churrasco Italiano",
+                Categoria: "Sándwiches",
+                Descripcion: "Carne de vacuno a la plancha, palta fresca molida, tomate y mayo casera en pan frica.",
+                Precio: 6500,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 2,
+                Producto: "Barros Luco",
+                Categoria: "Sándwiches",
+                Descripcion: "Generosa porción de churrasco de vacuno a la plancha con abundante queso derretido.",
+                Precio: 6200,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 3,
+                Producto: "Churrasco Chacarero",
+                Categoria: "Sándwiches",
+                Descripcion: "Churrasco a la plancha, porotos verdes salteados, tomate, ají verde y mayo casera.",
+                Precio: 6800,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 4,
+                Producto: "Ave Palta Mayo",
+                Categoria: "Sándwiches",
+                Descripcion: "Pechuga de pollo desmenuzada a la plancha, palta fresca y mayonesa casera.",
+                Precio: 5800,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 5,
+                Producto: "Mechada Tentación",
+                Categoria: "Sándwiches",
+                Descripcion: "Carne mechada jugosa en cocción lenta, queso mantecoso fundido, palta y cebolla caramelizada.",
+                Precio: 7200,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1619096252214-ef06c45683e3?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // HAMBURGUESAS
+            {
+                id: 6,
+                Producto: "Hamburguesa Artesanal Doble Queso",
+                Categoria: "Hamburguesas",
+                Descripcion: "Doble carne artesanal 100% vacuno, doble queso cheddar fundido, lechuga, tomate y salsa de la casa.",
+                Precio: 7500,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 7,
+                Producto: "Hamburguesa Tentación BBQ",
+                Categoria: "Hamburguesas",
+                Descripcion: "Carne artesanal, tocino crujiente, aros de cebolla, queso cheddar y salsa BBQ ahumada.",
+                Precio: 7900,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 8,
+                Producto: "Hamburguesa Italiana",
+                Categoria: "Hamburguesas",
+                Descripcion: "Carne artesanal a la plancha, palta fresca, tomate y mayo casera en pan brioche tostado.",
+                Precio: 6900,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // COMPLETOS Y ASES
+            {
+                id: 9,
+                Producto: "Completo Italiano",
+                Categoria: "Completos y Ases",
+                Descripcion: "Pan de completo tibio, vienesa grande, palta fresca, tomate picado y mayo casera.",
+                Precio: 2800,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 10,
+                Producto: "As Italiano",
+                Categoria: "Completos y Ases",
+                Descripcion: "Pan de completo relleno con churrasco picado a la plancha, palta, tomate y mayo.",
+                Precio: 4200,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1541214113241-21578d2d9b62?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 11,
+                Producto: "As Barros Luco",
+                Categoria: "Completos y Ases",
+                Descripcion: "Pan de completo con abundante carne de churrasco a la plancha y queso fundido.",
+                Precio: 4400,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1612392062631-94dd858cba88?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // CHORRILLANAS
+            {
+                id: 12,
+                Producto: "Chorrillana para 2-3 Personas",
+                Categoria: "Chorrillanas",
+                Descripcion: "Base gigante de papas fritas caseras, carne de vacuno, vienesas, cebolla caramelizada y huevos fritos.",
+                Precio: 12500,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 13,
+                Producto: "Chorrillana para 4 Personas",
+                Categoria: "Chorrillanas",
+                Descripcion: "Porción XL para compartir: papas fritas, carne, pollo, vienesas, cebolla frita, queso y huevos.",
+                Precio: 16900,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // FAJITAS
+            {
+                id: 14,
+                Producto: "Fajita Pollo Palta",
+                Categoria: "Fajitas",
+                Descripcion: "Tortilla dorada rellena de pollo salteado, palta, lechuga, tomate, choclo y salsa de yogur o ajo.",
+                Precio: 5500,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 15,
+                Producto: "Fajita Carne Queso",
+                Categoria: "Fajitas",
+                Descripcion: "Tortilla caliente con carne de vacuno salteada, queso fundido, pimentón y cebolla caramelizada.",
+                Precio: 5900,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80"
+            },
+
+            // PAPAS Y BEBIDAS
+            {
+                id: 16,
+                Producto: "Papas Fritas Grandes",
+                Categoria: "Papas y Bebidas",
+                Descripcion: "Papas fritas doradas y crujientes, listas para acompañar con kétchup, mayo o mostaza.",
+                Precio: 3500,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=700&q=80"
+            },
+            {
+                id: 17,
+                Producto: "Bebida Lata 350ml",
+                Categoria: "Papas y Bebidas",
+                Descripcion: "Coca-Cola, Coca-Cola Zero, Fanta o Sprite bien heladas.",
+                Precio: 1500,
+                Disponible: "Sí",
+                Destacado: "No",
+                Imagen_URL: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=700&q=80"
+            }
+        ];
+
+        /* ===================================================================
+           ESTADO DE LA APLICACIÓN
+           =================================================================== */
+        let menuItems = [];
+        let activeCategory = "Todos";
+        let searchQuery = "";
+        let cart = {}; // { id: quantity }
+        let deliveryType = "Retiro en el Carro (Playa Chinchorro)";
+        let toastTimer = null;
+
+        /* ===================================================================
+           UTILIDADES
+           =================================================================== */
+        function parsePrice(val) {
+            if (typeof val === "number") return val;
+            const digits = String(val || "0").replace(/[^\d]/g, "");
+            return parseInt(digits, 10) || 0;
+        }
+
+        function formatCLP(num) {
+            return "$" + parsePrice(num).toLocaleString("es-CL");
+        }
+
+        function isTruthyFlag(val, defaultVal = true) {
+            if (val === undefined || val === null || val === "") return defaultVal;
+            const norm = String(val).trim().toLowerCase();
+            return !["no", "false", "0", "agotado", "sin stock"].includes(norm);
+        }
+
+        function showToast(msg, icon = "🔥") {
+            const el = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = msg;
+            document.getElementById("toastIcon").textContent = icon;
+            el.classList.remove("translate-x-full", "opacity-0");
+            el.classList.add("translate-x-0", "opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove("translate-x-0", "opacity-100");
+                el.classList.add("translate-x-full", "opacity-0");
+            }, 2600);
+        }
+
+        /* ===================================================================
+           PARSER CSV ROBUSTO (SOPORTA COMILLAS, COMAS Y ACENTOS)
+           =================================================================== */
+        function parseCSV(text) {
+            // Remover BOM UTF-8 si existe
+            const cleanText = text.replace(/^\uFEFF/, "");
+            const rows = [];
+            let currentRow = [];
+            let currentField = "";
+            let insideQuotes = false;
+
+            for (let i = 0; i < cleanText.length; i++) {
+                const char = cleanText[i];
+                const next = cleanText[i + 1];
+
+                if (char === '"') {
+                    if (insideQuotes && next === '"') {
+                        currentField += '"';
+                        i++;
+                    } else {
+                        insideQuotes = !insideQuotes;
+                    }
+                } else if (char === "," && !insideQuotes) {
+                    currentRow.push(currentField.trim());
+                    currentField = "";
+                } else if ((char === "\n" || char === "\r") && !insideQuotes) {
+                    if (char === "\r" && next === "\n") i++;
+                    currentRow.push(currentField.trim());
+                    if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+                    currentRow = [];
+                    currentField = "";
+                } else {
+                    currentField += char;
+                }
+            }
+
+            if (currentField || currentRow.length > 0) {
+                currentRow.push(currentField.trim());
+                if (currentRow.some(cell => cell !== "")) rows.push(currentRow);
+            }
+
+            if (rows.length < 2) return [];
+
+            const headers = rows[0].map(h =>
+                h.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim()
+            );
+
+            const colIdx = (names) => headers.findIndex(h => names.includes(h));
+            const iProd = colIdx(["producto", "nombre", "plato", "item"]);
+            const iCat = colIdx(["categoria", "seccion", "tipo"]);
+            const iDesc = colIdx(["descripcion", "ingredientes", "detalle"]);
+            const iPrecio = colIdx(["precio", "valor", "costo"]);
+            const iDisp = colIdx(["disponible", "stock", "estado"]);
+            const iDest = colIdx(["destacado", "mas pedido", "popular", "estrella"]);
+            const iImg = colIdx(["imagen_url", "imagen", "foto", "url"]);
+
+            return rows.slice(1).map((cols, idx) => ({
+                id: idx + 1,
+                Producto: (iProd >= 0 ? cols[iProd] : cols[0]) || "",
+                Categoria: (iCat >= 0 ? cols[iCat] : "General") || "General",
+                Descripcion: iDesc >= 0 ? (cols[iDesc] || "") : "",
+                Precio: parsePrice(iPrecio >= 0 ? cols[iPrecio] : 0),
+                Disponible: iDisp >= 0 ? (cols[iDisp] || "Sí") : "Sí",
+                Destacado: iDest >= 0 ? (cols[iDest] || "No") : "No",
+                Imagen_URL: iImg >= 0 ? (cols[iImg] || "") : ""
+            })).filter(item => item.Producto !== "");
+        }
+
+        /* ===================================================================
+           CARGA DESDE GOOGLE SHEETS
+           =================================================================== */
+        async function fetchGoogleSheet(url, persist = false) {
+            const loader = document.getElementById("menuLoader");
+            const grid = document.getElementById("menuGrid");
+            loader.classList.remove("hidden");
+            grid.classList.add("hidden");
+
+            try {
+                const res = await fetch(url);
+                if (!res.ok) throw new Error("No se pudo leer el enlace CSV. Verifica que esté publicado.");
+                const text = await res.text();
+                const parsed = parseCSV(text);
+
+                if (parsed.length === 0) {
+                    throw new Error("No se encontraron productos. Revisa las columnas de la Fila 1.");
+                }
+
+                menuItems = parsed;
+                activeCategory = "Todos";
+                cart = {};
+                if (persist) localStorage.setItem("tentacion_arica_sheet_url", url);
+
+                updateSourceBadge(true);
+                renderAll();
+                updateCartUI();
+                return { ok: true, count: parsed.length };
+            } catch (err) {
+                console.error(err);
+                return { ok: false, message: err.message };
+            } finally {
+                loader.classList.add("hidden");
+                grid.classList.remove("hidden");
+            }
+        }
+
+        function updateSourceBadge(isLive) {
+            const badge = document.getElementById("sourceBadge");
+            if (isLive) {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Conectado a Google Sheets`;
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-green-500/15 border border-green-500/30 text-green-400";
+            } else {
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-gold"></span> Carta precargada`;
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-charcoal border border-stroke text-muted";
+            }
+        }
+
+        /* ===================================================================
+           RENDERIZADO DE CATEGORÍAS CON CONTADOR Y TARJETAS DE MENÚ
+           =================================================================== */
+        function renderCategoryChips() {
+            const container = document.getElementById("categoryChips");
+            const counts = {};
+            menuItems.forEach(item => {
+                const c = item.Categoria || "General";
+                counts[c] = (counts[c] || 0) + 1;
+            });
+
+            const categories = ["Todos", ...Object.keys(counts)];
+            if (!categories.includes(activeCategory)) activeCategory = "Todos";
+
+            container.innerHTML = categories.map(cat => {
+                const count = cat === "Todos" ? menuItems.length : counts[cat];
+                const isActive = cat === activeCategory;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')" 
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer ${
+                            isActive 
+                                ? "bg-gold text-obsidian shadow-md shadow-gold/20" 
+                                : "bg-charcoal text-muted border border-stroke hover:text-white hover:border-gold/40"
+                        }">
+                        <span>${cat}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] font-extrabold ${
+                            isActive ? "bg-obsidian/20 text-obsidian" : "bg-obsidian text-muted"
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryChips();
+            renderMenuGrid();
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById("menuGrid");
+            const empty = document.getElementById("emptyState");
+            const q = searchQuery.toLowerCase().trim();
+
+            const filtered = menuItems.filter(item => {
+                const matchCat = activeCategory === "Todos" || item.Categoria === activeCategory;
+                const matchSearch = !q ||
+                    item.Producto.toLowerCase().includes(q) ||
+                    (item.Descripcion || "").toLowerCase().includes(q) ||
+                    (item.Categoria || "").toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+
+            empty.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => {
+                const available = isTruthyFlag(item.Disponible, true);
+                const featured = isTruthyFlag(item.Destacado, false);
+                const qty = cart[item.id] || 0;
+                const hasImg = item.Imagen_URL && item.Imagen_URL.startsWith("http");
+
+                return `
+                    <article class="bg-charcoal rounded-3xl border ${qty > 0 ? 'border-gold/60' : 'border-stroke'} overflow-hidden flex flex-col justify-between transition-all hover:border-gold/40 ${!available ? 'opacity-55 grayscale-[40%]' : ''}">
+                        <!-- Imagen -->
+                        <div class="relative h-44 bg-obsidian overflow-hidden">
+                            ${hasImg ? `
+                                <img 
+                                    src="${item.Imagen_URL}" 
+                                    alt="${item.Producto}" 
+                                    loading="lazy"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <div class="hidden w-full h-full flex items-center justify-center bg-gradient-to-br from-charcoal-light to-obsidian text-gold/40 text-4xl">🍔</div>
+                            ` : `
+                                <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-charcoal-light to-obsidian text-gold/40 text-4xl">🍔</div>
+                            `}
+
+                            <!-- Degradado superior sutil -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-black/30"></div>
+
+                            <!-- Etiqueta Categoría -->
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-sm border border-stroke text-[11px] font-bold text-white/90">
+                                ${item.Categoria}
+                            </span>
+
+                            <!-- Etiqueta Más Pedido / Agotado -->
+                            ${!available ? `
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-flame text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                                    Agotado
+                                </span>
+                            ` : (featured ? `
+                                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-flame text-white text-[11px] font-extrabold uppercase tracking-wider shadow">
+                                    🔥 Más pedido
+                                </span>
+                            ` : "")}
+                        </div>
+
+                        <!-- Detalle del Plato -->
+                        <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <h3 class="font-display text-xl uppercase font-bold tracking-wide text-white leading-snug">
+                                    ${item.Producto}
+                                </h3>
+                                <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed line-clamp-2">
+                                    ${item.Descripcion || "Preparado al momento en nuestro carro."}
+                                </p>
+                            </div>
+
+                            <!-- Precio y Botón / Stepper -->
+                            <div class="flex items-center justify-between gap-2 pt-3 border-t border-stroke">
+                                <span class="font-display text-2xl font-bold text-gold-bright">
+                                    ${formatCLP(item.Precio)}
+                                </span>
+
+                                ${!available ? `
+                                    <span class="px-3.5 py-2 rounded-xl bg-obsidian text-muted text-xs font-bold border border-stroke">
+                                        No disponible
+                                    </span>
+                                ` : (qty > 0 ? `
+                                    <div class="flex items-center gap-1.5 bg-obsidian p-1 rounded-xl border border-gold/50">
+                                        <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded-lg bg-charcoal hover:bg-stroke text-white font-extrabold text-sm cursor-pointer">−</button>
+                                        <span class="w-6 text-center text-sm font-extrabold text-gold-bright">${qty}</span>
+                                        <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded-lg bg-gold hover:bg-gold-bright text-obsidian font-extrabold text-sm cursor-pointer">+</button>
+                                    </div>
+                                ` : `
+                                    <button onclick="changeQty(${item.id}, 1)" class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-bright text-obsidian font-extrabold text-xs sm:text-sm uppercase tracking-wide transition-colors cursor-pointer">
+                                        + Agregar
+                                    </button>
+                                `)}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAll() {
+            renderCategoryChips();
+            renderMenuGrid();
+            renderSimulatorTable();
+        }
+
+        function clearSearch() {
+            searchQuery = "";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("clearSearchBtn").classList.add("hidden");
+            renderMenuGrid();
+        }
+
+        function resetFilters() {
+            activeCategory = "Todos";
+            clearSearch();
+            renderCategoryChips();
+        }
+
+        /* ===================================================================
+           CARRITO Y PEDIDO POR WHATSAPP
+           =================================================================== */
+        function changeQty(id, delta) {
+            const current = cart[id] || 0;
+            const next = current + delta;
+            if (next <= 0) {
+                delete cart[id];
+            } else {
+                cart[id] = next;
+                if (current === 0) {
+                    const item = menuItems.find(p => p.id === id);
+                    if (item) showToast(`Agregado: ${item.Producto}`, "🍔");
+                }
+            }
+            updateCartUI();
+            renderMenuGrid();
+            renderCartItems();
+        }
+
+        function getCartTotals() {
+            let count = 0;
+            let total = 0;
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const item = menuItems.find(p => p.id === Number(idStr));
+                if (item) {
+                    count += qty;
+                    total += parsePrice(item.Precio) * qty;
+                }
+            }
+            return { count, total };
+        }
+
+        function updateCartUI() {
+            const { count, total } = getCartTotals();
+            const bar = document.getElementById("cartBar");
+            if (count > 0) {
+                bar.classList.remove("hidden");
+                document.getElementById("cartCountBadge").textContent = count;
+                document.getElementById("cartBarTotal").textContent = formatCLP(total);
+                document.getElementById("cartModalTotal").textContent = formatCLP(total);
+            } else {
+                bar.classList.add("hidden");
+                closeCartDrawer();
+            }
+        }
+
+        function openCartDrawer() {
+            renderCartItems();
+            const el = document.getElementById("cartDrawer");
+            el.classList.remove("hidden");
+            el.classList.add("flex");
+        }
+
+        function closeCartDrawer() {
+            const el = document.getElementById("cartDrawer");
+            el.classList.add("hidden");
+            el.classList.remove("flex");
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById("cartItemsList");
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                container.innerHTML = `<p class="text-sm text-muted text-center py-6">Tu pedido está vacío.</p>`;
+                return;
+            }
+            container.innerHTML = entries.map(([idStr, qty]) => {
+                const item = menuItems.find(p => p.id === Number(idStr));
+                if (!item) return "";
+                const sub = parsePrice(item.Precio) * qty;
+                return `
+                    <div class="bg-obsidian p-3.5 rounded-2xl border border-stroke flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-white truncate">${item.Producto}</p>
+                            <p class="text-xs text-muted">${formatCLP(item.Precio)} c/u · <strong class="text-gold">${formatCLP(sub)}</strong></p>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="changeQty(${item.id}, -1)" class="w-8 h-8 rounded-xl bg-charcoal hover:bg-stroke text-white font-bold cursor-pointer">−</button>
+                            <span class="w-6 text-center text-sm font-bold text-white">${qty}</span>
+                            <button onclick="changeQty(${item.id}, 1)" class="w-8 h-8 rounded-xl bg-gold text-obsidian font-bold cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function setDeliveryType(type) {
+            deliveryType = type;
+            const btnRetiro = document.getElementById("btnRetiro");
+            const btnDelivery = document.getElementById("btnDelivery");
+            const addrWrap = document.getElementById("deliveryAddressWrap");
+
+            if (type.startsWith("Retiro")) {
+                btnRetiro.className = "p-3 rounded-2xl border-2 border-gold bg-gold/15 text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all";
+                btnDelivery.className = "p-3 rounded-2xl border border-stroke bg-obsidian text-muted hover:text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all";
+                addrWrap.classList.add("hidden");
+            } else {
+                btnDelivery.className = "p-3 rounded-2xl border-2 border-gold bg-gold/15 text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all";
+                btnRetiro.className = "p-3 rounded-2xl border border-stroke bg-obsidian text-muted hover:text-white text-xs sm:text-sm font-bold text-center cursor-pointer transition-all";
+                addrWrap.classList.remove("hidden");
+            }
+        }
+
+        function sendWhatsAppOrder() {
+            const { count, total } = getCartTotals();
+            if (count === 0) return;
+
+            const name = document.getElementById("orderName").value.trim();
+            const address = document.getElementById("orderAddress").value.trim();
+            const notes = document.getElementById("orderNotes").value.trim();
+
+            const lines = [
+                `Hola *${CONFIG.NOMBRE_LOCAL}*! 🍔🔥`,
+                name ? `Soy *${name}* y quiero hacer el siguiente pedido:` : `Quiero hacer el siguiente pedido:`,
+                ""
+            ];
+
+            for (const [idStr, qty] of Object.entries(cart)) {
+                const item = menuItems.find(p => p.id === Number(idStr));
+                if (item) {
+                    lines.push(`• ${qty}x ${item.Producto} (${formatCLP(parsePrice(item.Precio) * qty)})`);
+                }
+            }
+
+            lines.push("");
+            lines.push(`*Total estimado:* ${formatCLP(total)}`);
+            lines.push(`*Modalidad:* ${deliveryType}`);
+            if (!deliveryType.startsWith("Retiro") && address) {
+                lines.push(`*Dirección:* ${address}`);
+            }
+            if (notes) {
+                lines.push(`*Notas:* ${notes}`);
+            }
+            lines.push("¡Muchas gracias!");
+
+            const url = `https://wa.me/${CONFIG.WHATSAPP_NUMERO}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        /* ===================================================================
+           MODAL DEMO SHEETS: SIMULADOR, CONEXIÓN Y DESCARGA DE PLANTILLA CSV
+           =================================================================== */
+        function openDemoModal(tab = "simulator") {
+            const modal = document.getElementById("demoModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            switchDemoTab(tab);
+        }
+
+        function closeDemoModal() {
+            const modal = document.getElementById("demoModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function switchDemoTab(tab) {
+            const tabs = ["simulator", "connect", "template"];
+            tabs.forEach(t => {
+                const btn = document.getElementById("tabBtn" + t.charAt(0).toUpperCase() + t.slice(1));
+                const panel = document.getElementById("tabPanel" + t.charAt(0).toUpperCase() + t.slice(1));
+                if (t === tab) {
+                    btn.className = "py-3 text-xs sm:text-sm font-bold whitespace-nowrap border-b-2 border-gold text-gold cursor-pointer";
+                    panel.classList.remove("hidden");
+                } else {
+                    btn.className = "py-3 text-xs sm:text-sm font-semibold whitespace-nowrap border-b-2 border-transparent text-muted hover:text-white cursor-pointer";
+                    panel.classList.add("hidden");
+                }
+            });
+            if (tab === "simulator") renderSimulatorTable();
+        }
+
+        function renderSimulatorTable() {
+            const tbody = document.getElementById("simulatorTableBody");
+            if (!tbody) return;
+            tbody.innerHTML = menuItems.map((item, idx) => {
+                const avail = isTruthyFlag(item.Disponible, true);
+                return `
+                    <tr class="hover:bg-charcoal/60">
+                        <td class="p-2">
+                            <input type="text" value="${item.Producto.replace(/"/g, '&quot;')}"
+                                onchange="updateSimField(${idx}, 'Producto', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-stroke text-white focus:outline-none focus:border-gold">
+                        </td>
+                        <td class="p-2">
+                            <input type="text" value="${(item.Categoria || '').replace(/"/g, '&quot;')}"
+                                onchange="updateSimField(${idx}, 'Categoria', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-stroke text-white focus:outline-none focus:border-gold">
+                        </td>
+                        <td class="p-2">
+                            <input type="number" step="100" value="${parsePrice(item.Precio)}"
+                                onchange="updateSimField(${idx}, 'Precio', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-stroke text-gold-bright font-bold focus:outline-none focus:border-gold">
+                        </td>
+                        <td class="p-2">
+                            <select onchange="updateSimField(${idx}, 'Disponible', this.value)"
+                                class="w-full px-2.5 py-1.5 rounded-lg bg-charcoal border border-stroke font-bold focus:outline-none focus:border-gold ${avail ? 'text-green-400' : 'text-flame'}">
+                                <option value="Sí" ${avail ? 'selected' : ''}>Disponible</option>
+                                <option value="No" ${!avail ? 'selected' : ''}>Agotado</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        function updateSimField(idx, field, val) {
+            if (!menuItems[idx]) return;
+            menuItems[idx][field] = field === "Precio" ? parsePrice(val) : val.trim();
+            if (field === "Disponible" && !isTruthyFlag(val, true)) {
+                delete cart[menuItems[idx].id];
+                updateCartUI();
+            }
+            renderAll();
+            showToast("Carta actualizada en vivo", "⚡");
+        }
+
+        function addSimulatedDish() {
+            const nextId = menuItems.reduce((m, i) => Math.max(m, i.id), 0) + 1;
+            menuItems.unshift({
+                id: nextId,
+                Producto: "Nuevo Sándwich Especial",
+                Categoria: "Sándwiches",
+                Descripcion: "Agregado en vivo desde el simulador.",
+                Precio: 6500,
+                Disponible: "Sí",
+                Destacado: "Sí",
+                Imagen_URL: ""
+            });
+            renderAll();
+            showToast("Nuevo plato agregado en vivo", "⚡");
+        }
+
+        async function loadSheetFromInput() {
+            const url = document.getElementById("sheetUrlInput").value.trim();
+            const status = document.getElementById("sheetStatusMsg");
+            if (!url.startsWith("http")) {
+                status.textContent = "Pega un enlace válido que comience con https://";
+                status.className = "text-xs font-semibold p-3 rounded-xl bg-flame/15 text-flame border border-flame/30";
+                status.classList.remove("hidden");
+                return;
+            }
+            status.textContent = "Conectando con Google Sheets...";
+            status.className = "text-xs font-semibold p-3 rounded-xl bg-charcoal text-gold border border-stroke";
+            status.classList.remove("hidden");
+
+            const res = await fetchGoogleSheet(url, true);
+            if (res.ok) {
+                status.textContent = `¡Conectado! Se cargaron ${res.count} platos desde tu Google Sheet.`;
+                status.className = "text-xs font-semibold p-3 rounded-xl bg-green-500/15 text-green-400 border border-green-500/30";
+                showToast(`Carta sincronizada (${res.count} platos)`, "📊");
+            } else {
+                status.textContent = `Error: ${res.message}`;
+                status.className = "text-xs font-semibold p-3 rounded-xl bg-flame/15 text-flame border border-flame/30";
+            }
+        }
+
+        function resetToDefaultMenu() {
+            localStorage.removeItem("tentacion_arica_sheet_url");
+            document.getElementById("sheetUrlInput").value = "";
+            document.getElementById("sheetStatusMsg").classList.add("hidden");
+            menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+            activeCategory = "Todos";
+            cart = {};
+            updateSourceBadge(false);
+            renderAll();
+            updateCartUI();
+            showToast("Volviste a la carta precargada", "🍔");
+        }
+
+        function downloadCSVTemplate() {
+            const headers = ["Producto", "Categoria", "Descripcion", "Precio", "Disponible", "Destacado", "Imagen_URL"];
+            const escapeCSV = (val) => {
+                const str = String(val ?? "");
+                return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+            };
+
+            const rows = [
+                headers.join(","),
+                ...menuItems.map(item =>
+                    headers.map(h => escapeCSV(item[h])).join(",")
+                )
+            ];
+
+            // BOM UTF-8 (\uFEFF) para que Excel y Google Sheets lean bien tildes y ñ
+            const csvContent = "\uFEFF" + rows.join("\r\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "menu-sandwichs-tentacion.csv";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Plantilla CSV descargada", "📥");
+        }
+
+        /* ===================================================================
+           INICIALIZACIÓN
+           =================================================================== */
+        window.addEventListener("DOMContentLoaded", async () => {
+            // Ocultar botón demo si CONFIG.MODO_DEMO es false
+            if (!CONFIG.MODO_DEMO) {
+                document.getElementById("demoSheetsBtn").classList.add("hidden");
+            }
+
+            // Aplicar datos de CONFIG en la interfaz
+            const waDirect = `https://wa.me/${CONFIG.WHATSAPP_NUMERO}?text=${encodeURIComponent(`Hola ${CONFIG.NOMBRE_LOCAL}, quiero hacer una consulta.`)}`;
+            document.getElementById("heroWhatsappBtn").href = waDirect;
+            document.getElementById("locationWhatsappBtn").href = waDirect;
+            document.getElementById("headerInstagramLink").href = CONFIG.INSTAGRAM_URL;
+            document.getElementById("locationInstagramBtn").href = CONFIG.INSTAGRAM_URL;
+            document.getElementById("displayAddress").textContent = CONFIG.DIRECCION;
+            document.getElementById("displayPhone").textContent = CONFIG.TELEFONO_VISIBLE;
+            document.getElementById("displaySchedule").innerHTML = CONFIG.HORARIOS.map(h => `<p>${h}</p>`).join("");
+
+            // Buscador en tiempo real
+            const searchEl = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            searchEl.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                clearBtn.classList.toggle("hidden", !searchQuery);
+                renderMenuGrid();
+            });
+
+            // Cerrar modales al hacer clic fuera
+            document.getElementById("cartDrawer").addEventListener("click", (e) => {
+                if (e.target.id === "cartDrawer") closeCartDrawer();
+            });
+            document.getElementById("demoModal").addEventListener("click", (e) => {
+                if (e.target.id === "demoModal") closeDemoModal();
+            });
+
+            // Cargar Google Sheet si está configurado
+            const savedUrl = localStorage.getItem("tentacion_arica_sheet_url");
+            const initialUrl = CONFIG.GOOGLE_SHEET_CSV_URL || savedUrl;
+
+            if (initialUrl) {
+                document.getElementById("sheetUrlInput").value = initialUrl;
+                const res = await fetchGoogleSheet(initialUrl, false);
+                if (!res.ok) {
+                    menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+                    updateSourceBadge(false);
+                    renderAll();
+                }
+            } else {
+                menuItems = JSON.parse(JSON.stringify(DEFAULT_MENU));
+                updateSourceBadge(false);
+                renderAll();
+            }
+        });
+    </script>
+</body>
+</html>
